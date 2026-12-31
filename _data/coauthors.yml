@@ -1,0 +1,37 @@
+# Links lab members' names in the publication list. Keys are last names in lower case.
+
+"mireshghallah":
+  - firstname: ["Niloofar"]
+    url: https://mireshghallah.github.io
+
+"watson":
+  - firstname: ["William", "Bill"]
+    url: /people/
+
+"wu":
+  - firstname: ["Xiaoyu"]
+    url: https://nicholas0228.github.io
+
+"zhang":
+  - firstname: ["Renfei"]
+    url: /people/
+
+"han":
+  - firstname: ["Kevin"]
+    url: https://kevinxhan.com
+
+"priyanshu":
+  - firstname: ["Aman"]
+    url: https://amanpriyanshu.github.io
+
+"vijay":
+  - firstname: ["Supriti"]
+    url: https://supritivijay.github.io
+
+"jha":
+  - firstname: ["Prince"]
+    url: https://jhaprince.github.io
+
+"hughes":
+  - firstname: ["Anthony"]
+    url: https://anthonyhughes.github.io

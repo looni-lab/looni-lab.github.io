@@ -1,0 +1,40 @@
+---
+layout: page
+title: blog
+permalink: /blog/
+description: Writing, demos and paper releases from the lab. Many posts live on students' sites; this page collects them.
+nav: true
+nav_order: 3
+---
+
+<div class="lab-feed">
+  {%- for post in site.posts -%}
+    {%- if post.redirect -%}
+      {%- assign href = post.redirect -%}
+    {%- else -%}
+      {%- assign href = post.url | relative_url -%}
+    {%- endif -%}
+    <article class="lab-feed-item{% unless post.video or post.thumbnail %} lab-feed-text{% endunless %}">
+      {%- if post.video or post.thumbnail -%}
+        <a href="{{ href }}" aria-label="{{ post.title | escape }}">
+          {%- include lab_media.liquid video=post.video image=post.thumbnail alt=post.title -%}
+        </a>
+      {%- endif -%}
+      <div>
+        <p class="lab-feed-meta">{{ post.date | date: '%b %Y' }} &middot; {{ post.kind | default: 'Blog' }}</p>
+        <h3><a href="{{ href }}">{{ post.title }}</a></h3>
+        <p class="lab-byline">{{ post.authors }}</p>
+        <p class="lab-summary">{{ post.description }}</p>
+        {%- if post.links -%}
+          <div class="lab-links">
+            {%- for l in post.links -%}
+              <a href="{{ l.url }}">{{ l.name }}</a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </article>
+  {%- endfor -%}
+</div>
+
+{% include lab_video_script.liquid %}

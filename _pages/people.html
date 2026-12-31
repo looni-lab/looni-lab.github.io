@@ -1,0 +1,27 @@
+---
+layout: page
+title: people
+permalink: /people/
+nav: true
+nav_order: 4
+---
+
+{%- for g in site.data.people -%}
+  <section class="lab-people-section"{% if g.id %} id="{{ g.id }}"{% endif %}>
+    <h2>{{ g.group }}</h2>
+    <div class="lab-people-grid">
+      {%- for m in g.people -%}
+        <div>
+          {%- if m.url -%}
+            <a class="lab-person-name" href="{{ m.url }}">{{ m.name }}</a>
+          {%- else -%}
+            <span class="lab-person-name">{{ m.name }}</span>
+          {%- endif -%}
+          {%- if m.note -%}
+            <span class="lab-person-note">{{ m.note }}</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endfor -%}

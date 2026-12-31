@@ -1,0 +1,57 @@
+# People page. Each group renders as a section; `note` may contain HTML.
+
+- group: Faculty
+  people:
+    - name: Niloofar Mireshghallah
+      url: https://mireshghallah.github.io
+      note: Assistant Professor, Language Technologies Institute and Engineering and Public Policy
+
+- group: PhD students
+  people:
+    - name: Bill Watson
+      note: co-advised with <a href="https://sauvik.me/">Sauvik Das</a>
+    - name: Xiaoyu (Nicholas) Wu
+      url: https://nicholas0228.github.io
+      note: co-advised with <a href="https://andrewilyas.com/">Andrew Ilyas</a> and <a href="https://zstevenwu.com/">Steven Wu</a>
+    - name: Renfei Zhang
+    - name: Kevin Han
+      url: https://kevinxhan.com
+      note: co-advised with <a href="https://sites.google.com/view/barati">Amir Barati Farimani</a>
+
+- group: Master's students
+  people:
+    - name: Bhuvan Chandra Koduru
+      url: https://bhuvankoduru.github.io
+    - name: Medha Hira
+      url: https://medhahira.github.io
+    - name: Prachi Goyal
+      url: https://prchigoyal01.github.io
+    - name: Nikitha Srikanth
+      url: https://alt-nikitha.github.io
+    - name: Abhav Mehrotra
+      url: https://www.linkedin.com/in/abhav-mehrotra
+    - name: Karen Zhang
+      url: https://www.linkedin.com/in/karen-zhang-yuchen
+    - name: Mohith Rajesh
+      url: https://mohith-rajesh.github.io
+
+- group: Visiting researchers and collaborators
+  people:
+    - name: Prince Jha
+      url: https://jhaprince.github.io
+      note: MBZUAI
+    - name: Anthony Hughes
+      url: https://anthonyhughes.github.io
+      note: University of Sheffield
+    - name: Suresh Raghu
+      url: https://r-suresh07.github.io/
+
+- group: Alumni
+  id: alumni
+  people:
+    - name: Aman Priyanshu
+      url: https://amanpriyanshu.github.io
+      note: Worked on <a href="https://looni-lab.github.io/Adversarial-Delegation-AI-Economic-Misalignment/">Et Tu, Brute?</a> Now at Foundation AI, Cisco.
+    - name: Supriti Vijay
+      url: https://supritivijay.github.io
+      note: Worked on <a href="https://looni-lab.github.io/Adversarial-Delegation-AI-Economic-Misalignment/">Et Tu, Brute?</a> Now at Foundation AI, Cisco.

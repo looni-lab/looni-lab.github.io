@@ -1,0 +1,58 @@
+---
+layout: page
+title: projects
+permalink: /projects/
+description: What we are working on, by direction. Each project links to its paper, code, demo or write-up.
+nav: true
+nav_order: 1
+---
+
+<nav class="lab-direction-nav" aria-label="Directions">
+  {%- for d in site.data.projects -%}
+    <a href="#{{ d.id }}">{{ d.title }}</a>
+  {%- endfor -%}
+</nav>
+
+{%- for d in site.data.projects -%}
+  <section class="lab-direction" id="{{ d.id }}">
+    <h2>{{ d.title }}</h2>
+    <p class="lab-direction-desc">{{ d.blurb }}</p>
+    {%- for p in d.projects -%}
+      <article class="lab-project{% unless p.video or p.image %} lab-project-text{% endunless %}" id="{{ p.id }}">
+        {%- if p.video or p.image -%}
+          {%- include lab_media.liquid video=p.video image=p.image alt=p.title -%}
+        {%- endif -%}
+        <div>
+          <h3>{{ p.title }}</h3>
+          <p class="lab-byline">
+            {{ p.people }}
+            {%- if p.venue %} &middot; {{ p.venue }}{% endif -%}
+          </p>
+          <p class="lab-summary">{{ p.summary }}</p>
+          <div class="lab-links">
+            {%- for l in p.links -%}
+              <a href="{{ l.url }}">{{ l.name }}</a>
+            {%- endfor -%}
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </section>
+{%- endfor -%}
+
+<section class="lab-direction" id="support">
+  <h2>Support</h2>
+  <p class="lab-direction-desc">
+    We are grateful for support from the
+    <a href="https://www.cmu.edu/news/stories/archives/2026/july/carnegie-mellon-researchers-lead-three-doe-genesis-mission-awards-to-advance-the-future-of-ai">DOE Genesis Mission</a>
+    (with Brookhaven National Laboratory), the <a href="https://openai.com/index/ai-mental-health-research-grants/">OpenAI Mental Health Research Grant</a>,
+    <a href="https://www.longview.org/">Longview Philanthropy</a>, the Anthropic AI for Science Program, the
+    <a href="https://foresight.org/grants/ai-science-safety-nodes-rfp/">Foresight Institute</a>, Google's
+    <a href="https://sites.research.google/trc/about/">TPU Research Cloud</a>, the
+    <a href="https://ai.google.dev/gemini-api/docs/gemini-for-research">Gemini Academic Research Program</a>, the
+    <a href="https://thinkingmachines.ai/tinker/">Tinker Research Program</a>, <a href="https://modal.com/academics">Modal for Academics</a>, Prime
+    Intellect, <a href="https://lambda.ai/">Lambda</a> and River.
+  </p>
+</section>
+
+{% include lab_video_script.liquid %}

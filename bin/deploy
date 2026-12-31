@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Build the site and publish _site to the gh-pages branch, which GitHub Pages serves.
+# Usage: bin/deploy   (run from anywhere inside the repo; needs push access to looni-lab)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+remote_url=$(git remote get-url origin)
+src_rev=$(git rev-parse --short HEAD)
+
+JEKYLL_ENV=production bundle exec jekyll build
+touch _site/.nojekyll
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+  git clone --quiet --depth 1 --branch gh-pages "$remote_url" "$work"
+else
+  git init --quiet "$work"
+  git -C "$work" checkout --quiet -b gh-pages
+  git -C "$work" remote add origin "$remote_url"
+fi
+rsync -a --delete --exclude .git _site/ "$work"/
+git -C "$work" add -A
+if git -C "$work" diff --cached --quiet; then
+  echo "Nothing changed; gh-pages is up to date."
+  exit 0
+fi
+git -C "$work" commit --quiet -m "Deploy ${src_rev}"
+git -C "$work" push --quiet origin gh-pages
+echo "Deployed ${src_rev} to gh-pages."

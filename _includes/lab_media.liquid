@@ -1,0 +1,22 @@
+{%- comment -%}
+  16:10 media frame. Pass video= (mp4 path) and/or image= (poster or still), alt=.
+{%- endcomment -%}
+<div class="lab-media">
+  {%- if include.video -%}
+    <video
+      muted
+      loop
+      playsinline
+      preload="none"
+      data-lab-autoplay
+      {% if include.image %}
+        poster="{{ include.image | relative_url }}"
+      {% endif %}
+      aria-label="{{ include.alt | escape }}"
+    >
+      <source src="{{ include.video | relative_url }}" type="video/mp4">
+    </video>
+  {%- elsif include.image -%}
+    <img src="{{ include.image | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy">
+  {%- endif -%}
+</div>
