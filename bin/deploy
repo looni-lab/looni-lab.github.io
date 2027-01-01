@@ -18,6 +18,9 @@ else
   git -C "$work" checkout --quiet -b gh-pages
   git -C "$work" remote add origin "$remote_url"
 fi
+while IFS= read -r helper; do
+  git -C "$work" config --add credential.helper "$helper"
+done < <(git config --local --get-all credential.helper || true)
 rsync -a --delete --exclude .git _site/ "$work"/
 git -C "$work" add -A
 if git -C "$work" diff --cached --quiet; then
