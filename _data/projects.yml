@@ -152,8 +152,18 @@
 
 - id: science
   title: AI for science
-  blurb: Agents for chemistry and drug design, and what they learn versus recall.
+  blurb: Agents and generative models for chemistry, drug design and protein dynamics.
   projects:
+    - id: sparc-md
+      name: "SPARC-MD"
+      title: "Keeping generated protein dynamics physically valid"
+      venue: Preprint 2026
+      people: Haolin Cong, Kevin Han, Xiaoyu Wu, Niloofar Mireshghallah
+      summary: An all-atom diffusion model for protein dynamics, post-trained on short rollouts that simulate its errors at inference time, with a physical loss passed back through the sampler. State of the art on ATLAS and 1.57x faster than earlier methods, with 67% less energy drift and 2.13x more locally valid structures.
+      image: assets/img/projects/sparcmd.jpg
+      links:
+        - name: Paper
+          url: https://arxiv.org/abs/2612.46024
     - id: smdd-bench
       name: "SMDD-Bench"
       title: "Drug design tasks for AI agents"

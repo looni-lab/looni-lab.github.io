@@ -28,7 +28,7 @@ We work on learning problems that are long horizon, out of distribution and non-
 1. **Privacy and contextual integrity:** what models and agents infer, remember and share, judged by the norms of the setting.
 2. **Memory and memorization:** what models store from training, and how fine-tuning and reinforcement learning bring it back out.
 3. **Delegation:** whether AI agents carry a person's preferences into prices, forecasts and risky decisions.
-4. **AI for science:** agents for chemistry and drug design, and what they learn versus recall.
+4. **AI for science:** agents and generative models for chemistry, drug design and protein dynamics.
 5. **Generative models:** video and image models that keep track of state they cannot see.
 6. **Security and verification:** where a model's behavior comes from, down to the hardware it runs on.
 
