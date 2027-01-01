@@ -18,6 +18,10 @@ else
   git -C "$work" checkout --quiet -b gh-pages
   git -C "$work" remote add origin "$remote_url"
 fi
+for key in user.name user.email; do
+  value=$(git config --local --get "$key" || true)
+  if [ -n "$value" ]; then git -C "$work" config "$key" "$value"; fi
+done
 while IFS= read -r helper; do
   git -C "$work" config --add credential.helper "$helper"
 done < <(git config --local --get-all credential.helper || true)
