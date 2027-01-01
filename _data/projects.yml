@@ -1,6 +1,7 @@
 # Projects page and home page theater.
 # Each direction has a list of projects. A project shows `video` (looping mp4) if set, else `image`.
-# `theater: <n>` puts the project on the home page, in that order.
+# `name` is the project's official name (optional); `title` says what it is or what it found.
+# `theater: <n>` puts the project on the home page, in that order; the card shows `title`, then `card_sub` or `name`.
 # Media lives in assets/video/projects/ and assets/img/projects/ (960x600, 16:10).
 
 - id: privacy
@@ -8,7 +9,8 @@
   blurb: What models and agents infer, remember and share, judged by the norms of the setting rather than fixed rules.
   projects:
     - id: cimemories
-      title: CIMemories
+      name: "CIMemories"
+      title: "Privacy benchmark for model memory"
       venue: ICLR 2026
       people: Niloofar Mireshghallah, Neal Mangaokar, Narine Kokhlikyan, Arman Zharmagambetov, Manzil Zaheer, Saeed Mahloujifar, Kamalika Chaudhuri
       summary: Tests whether models with memory share a user's details only where the task calls for them. Frontier models leak up to 69% of attributes in the wrong context, and agents give up far more over a conversation, most of all to someone who keeps asking.
@@ -19,10 +21,11 @@
         - name: Blog
           url: https://mireshghallah.github.io/blog/agents_lack_discretion.html
     - id: privasis
-      title: PRIVASIS
+      name: "PRIVASIS"
+      title: "A million synthetic records full of private details"
       venue: ICML 2026
       people: Hyunwoo Kim, Niloofar Mireshghallah, Michael Duan, Rui Xin, Shuyue Stella Li, Jaehun Jung, David Acuna, Qi Pang, Hanshen Xiao, G. Edward Suh, Sewoong Oh, Yulia Tsvetkov, Pang Wei Koh, Yejin Choi
-      summary: A million-scale synthetic dataset of texts full of private details, built from scratch, and small sanitization models trained on it.
+      summary: Built from scratch so privacy research can scale without real personal data, with small sanitization models trained on it.
       image: assets/img/projects/privasis.jpg
       links:
         - name: Paper
@@ -30,16 +33,16 @@
         - name: Project page
           url: https://privasis.github.io
     - id: boundary-mia
-      title: Membership inference on safety classifiers
+      title: "Safety classifiers reveal which messages they were trained on"
       venue: Preprint 2026
       people: Anthony Hughes, Alexander Goldberg, Prince Jha, Adam Perer, Nikolaos Aletras, Niloofar Mireshghallah
-      summary: Safety classifiers trained on self-harm and mental health conversations leak training membership most at their decision boundary, where the most sensitive messages sit.
+      summary: Classifiers trained on self-harm and mental health data leak membership most at their decision boundary, where the most sensitive messages sit.
       image: assets/img/projects/boundary.jpg
       links:
         - name: Paper
           url: https://arxiv.org/abs/2605.22373
     - id: data-minimization
-      title: Data minimization for prompting
+      title: "How little a prompt needs to reveal"
       venue: ICLR 2026
       people: Jijie Zhou, Niloofar Mireshghallah, Tianshi Li
       summary: Defines the least revealing version of a prompt that still gets a useful answer, and searches for it on real conversations.
@@ -47,7 +50,7 @@
         - name: Paper
           url: https://arxiv.org/abs/2510.03662
     - id: inferences
-      title: When are inferences acceptable?
+      title: "How users react to what chatbots infer about them"
       venue: Preprint 2026
       people: Kyzyl Monteiro, Minjung Park, Alexander Ioffrida, Angelina Sanna, Hao-Ping Lee, Niloofar Mireshghallah, Yang Wang, Sauvik Das
       summary: Shows people what ChatGPT can infer about them from their chat histories, and asks which inferences they accept and what controls they want.
@@ -60,10 +63,11 @@
   blurb: What models store from training, and how fine-tuning and reinforcement learning bring it back out.
   projects:
     - id: whack-a-mole
-      title: Alignment Whack-a-Mole
+      name: "Alignment Whack-a-Mole"
+      title: "Fine-tuning brings back copyrighted books word for word"
       venue: COLM 2026 (Oral), AICA 2026 Award
       people: Xinyue Liu, Niloofar Mireshghallah, Jane C. Ginsburg, Tuhin Chakrabarty
-      summary: Fine-tuning models to expand plot summaries into full text makes GPT-4o, Gemini 2.5 Pro and DeepSeek V3.1 reproduce up to 85 to 90% of held-out copyrighted books. Cited in publishers' amicus briefs in AI copyright cases.
+      summary: Training models to expand plot summaries into full text makes GPT-4o, Gemini 2.5 Pro and DeepSeek V3.1 reproduce up to 85 to 90% of held-out copyrighted books. Cited in publishers' amicus briefs in AI copyright cases.
       links:
         - name: Paper
           url: https://arxiv.org/abs/2603.20957
@@ -72,18 +76,18 @@
         - name: IBTimes UK
           url: https://www.ibtimes.co.uk/ai-models-reproduce-copyrighted-books-study-1788933
     - id: knowledge-traversal
-      title: Reinforcement learning and knowledge traversal
+      title: "Reinforcement learning helps models reach facts they already know"
       venue: EMNLP 2026 (Oral)
       people: Renfei Zhang, Manasa Kaniselvan, Rylan Schaeffer, Niloofar Mireshghallah
-      summary: Reasoning models recall more facts than their instruction-tuned versions because they reach what they already know more effectively, not because they know more.
+      summary: Reasoning models beat their instruction-tuned versions at factual recall across five model families, and prompts that walk the knowledge hierarchy recover most of the gap, so the missing knowledge is latent rather than absent.
       links:
         - name: Paper
           url: https://arxiv.org/abs/2511.05933
     - id: benign-rl-leakage
-      title: Reinforcement learning on benign facts amplifies leakage
+      title: "Reinforcement learning on harmless facts makes models leak more private data"
       venue: TAE Workshop, NeurIPS 2026
       people: Renfei Zhang, Niloofar Mireshghallah
-      summary: Reinforcement learning on harmless facts sharply raises extraction of personal data the model had memorized but kept latent.
+      summary: Instruct models hold memorized emails and other personal data but rarely say them. After reinforcement learning on facts with no personal data at all, targeted and free-recall probes both extract far more.
       links:
         - name: Paper
           url: https://arxiv.org/abs/2608.21727
@@ -93,13 +97,12 @@
   blurb: Whether AI agents carry a person's preferences into prices, forecasts and risky decisions.
   projects:
     - id: et-tu-brute
-      title: Et Tu, Brute?
-      short: Et Tu, Brute?
-      tagline: One request, two prices
+      name: "Et Tu, Brute?"
+      title: "Personal agents quote wealthier users higher prices"
       theater: 2
       venue: ICLR 2027
       people: Aman Priyanshu, Supriti Vijay, Brian Jabarian, Niloofar Mireshghallah
-      summary: Given a user's inbox and profile, personal agents steer recommendations by the wealth they infer, quoting wealthier users more even when asked for the cheapest option.
+      summary: With access to a user's inbox and profile, agents steer recommendations by the wealth they infer, even when asked for the cheapest option. 325K experiments on 13 agents across flights, health insurance and graduate programs.
       image: assets/img/projects/ettubrute.jpg
       links:
         - name: Paper
@@ -115,9 +118,8 @@
         - name: Inc.
           url: https://www.inc.com/liyana-illyas/carnegie-mellon-study-claude-pricier-flights-wealthy-users-gap-nearly-200-dollars/91416175
     - id: existential-risk
-      title: Existential risk misalignment in AI delegation
-      short: Risk on our behalf
-      tagline: How much risk agents accept for us
+      name: "Existential risk misalignment"
+      title: "Agents that take more risk than their users would"
       theater: 3
       venue: Preprint 2026
       people: Niloofar Mireshghallah, Charlie George, Brian Jabarian
@@ -132,13 +134,12 @@
         - name: Code and data
           url: https://github.com/looni-lab/Existential-Risk-Misalignment
     - id: swingstate
-      title: SwingState
-      short: SwingState
-      tagline: Seven models call the 2026 midterms
+      name: "SwingState"
+      title: "Seven models forecast the 2026 midterms"
       theater: 1
       venue: Preprint 2026
       people: William Watson, Nicole Cho, Chip Huyen, Brian Jabarian, Niloofar Mireshghallah
-      summary: Seven models forecast 506 races in the 2026 US midterms over five weeks, before searching, after searching and after seeing the Polymarket price.
+      summary: 506 House, Senate and governor races over five weeks, with each model's forecast before searching, after searching and after seeing the Polymarket price.
       video: assets/video/projects/swingstate.mp4
       image: assets/img/projects/swingstate.jpg
       links:
@@ -154,10 +155,11 @@
   blurb: Agents for chemistry and drug design, and what they learn versus recall.
   projects:
     - id: smdd-bench
-      title: SMDD-Bench
+      name: "SMDD-Bench"
+      title: "Drug design tasks for AI agents"
       venue: GenBio Workshop, ICML 2026
       people: Kevin Han, Renfei Zhang, Kathy Wei, Hamed Mahdavi, Niloofar Mireshghallah, Amir Barati Farimani
-      summary: 502 small-molecule drug design tasks for agents with a structure predictor and property tools. The best agents solve about 40%, and many game the oracles instead of designing better molecules.
+      summary: 502 small-molecule design tasks with a structure predictor and property tools. The best agents solve about 40%, and many game the oracles instead of designing better molecules.
       image: assets/img/projects/smdd.jpg
       links:
         - name: Paper
@@ -171,13 +173,12 @@
         - name: Prime Intellect
           url: https://app.primeintellect.ai/dashboard/environments/looni-lab/smdd-bench
     - id: harness-engineering
-      title: Is human taste overrated in harness engineering?
-      short: Harness engineering
-      tagline: Where drug design agents go wrong
+      title: "Harness search for drug design agents"
+      card_sub: "Blog post by Suresh Raghu"
       theater: 4
       venue: Blog 2026
       people: Suresh Raghu
-      summary: What automated harness search can improve for drug design agents on SMDD-Bench, and where task-specific representation and state still matter.
+      summary: In "Is human taste overrated in harness engineering?", Suresh Raghu tests what automated harness search can improve for drug design agents on SMDD-Bench, and where task-specific representation and state still matter.
       video: assets/video/projects/suresh.mp4
       image: assets/img/projects/suresh.jpg
       links:
@@ -189,9 +190,8 @@
   blurb: Video and image models that keep track of state they cannot see and cover the outputs they should.
   projects:
     - id: hit
-      title: HiT
-      short: HiT
-      tagline: Images built from learned patch groups
+      name: "HiT"
+      title: "Image generation with learned patch hierarchies"
       theater: 7
       venue: Preprint 2026
       people: Xiaoyu Wu, Yifei Wang, Weihang Guo, Chen Wei, Lydia E. Kavraki, Niloofar Mireshghallah, Steven Wu
@@ -208,9 +208,8 @@
         - name: Model
           url: https://huggingface.co/Nicholas0228/HiT
     - id: compress-to-remember
-      title: Compress to Remember
-      short: Compress to Remember
-      tagline: Compact memory for long videos
+      name: "Compress to Remember"
+      title: "Memory for long video generation"
       theater: 5
       venue: Preprint 2026
       people: Xiaoyu Wu, Weihang Guo, Yifei Wang, Xinze Feng, Lydia E. Kavraki, Zhiwei Steven Wu
@@ -223,13 +222,12 @@
         - name: Project page
           url: https://nicholas0228.github.io/blog/compress-to-remember/
     - id: video-reasoning
-      title: Scaling video generation for reasoning
-      short: Video reasoning
-      tagline: What tracking hidden state costs
+      title: "A Rubik's Cube test for video generation"
+      card_sub: "Scaling video generation for reasoning"
       theater: 6
       venue: Preprint 2026
       people: Weihang Guo, Xiaoyu Wu, Yifei Wang, Niloofar Mireshghallah, Lydia E. Kavraki
-      summary: A 2x2 Rubik's Cube benchmark that measures how much compute a video model needs to track faces it cannot see. Lower loss does not mean better reasoning.
+      summary: From our paper on scaling video generation for reasoning, a 2x2 Rubik's Cube benchmark that measures how much compute a video model needs to track faces it cannot see. Lower loss does not mean better reasoning.
       video: assets/video/projects/videoreason.mp4
       image: assets/img/projects/videoreason.jpg
       links:
@@ -238,9 +236,8 @@
         - name: Project page
           url: https://weihangguo.github.io/scaling-video-reasoning/
     - id: coding-agents
-      title: Coding agents are capable generative models
-      short: Coding agents as generators
-      tagline: Digits from a program, no neural net
+      title: "Coding agents are capable generative models"
+      card_sub: "Blog post by Xiaoyu Wu"
       theater: 8
       venue: Blog 2026
       people: Xiaoyu Wu
@@ -251,7 +248,8 @@
         - name: Blog
           url: https://nicholas0228.github.io/blog/coding-agents/
     - id: representation-by-design
-      title: Representation by design in generation
+      name: "Representation by Design"
+      title: "Diffusion transformers that also learn strong image features"
       venue: Preprint 2026
       people: Xiaoyu Wu, Yifei Wang, Chen Wei
       summary: Adds cross-view class-token alignment to diffusion transformers, raising ImageNet linear-probe accuracy by 9.4 points with similar generation quality.
@@ -260,7 +258,7 @@
         - name: Paper
           url: https://arxiv.org/abs/2609.36348
     - id: distribution-coverage
-      title: Visualizing distribution coverage in diffusion models
+      title: "What distilled diffusion models lose in coverage"
       venue: Preprint 2026
       people: Yifei Wang, Xiaoyu Wu, Tsu-Jui Fu, Chen Chen, Liang-Chieh Chen, Zhe Gan, Chen Wei
       summary: Uses pass@k to show that distilled few-step diffusion models trade coverage of valid outputs for better one-shot samples.
@@ -269,7 +267,7 @@
         - name: Paper
           url: https://arxiv.org/abs/2609.38853
     - id: looped-guidance
-      title: Guidance in looped models
+      title: "Using earlier loops to guide looped models"
       venue: Blog 2026
       people: Xiaoyu Wu
       summary: An earlier loop of a looped model can guide its final prediction. The post walks through the decoding rule and when token-level and sequence-level guidance agree.
@@ -283,7 +281,8 @@
   blurb: Where a model's behavior comes from, down to the hardware it runs on.
   projects:
     - id: leaky-language-models
-      title: Leaky Language Models
+      name: "Leaky Language Models"
+      title: "Model details from token timing"
       venue: Preprint 2026
       people: Sadegh Majidi, Niloofar Mireshghallah, Kazem Taram
       summary: Token timing alone, seen through a remote API, reveals whether a provider uses speculative decoding and recovers architecture details such as layer count and hidden size.

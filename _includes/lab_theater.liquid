@@ -16,8 +16,8 @@
     {%- for p in cards -%}
       <a class="lab-card" href="{{ '/projects/' | relative_url }}#{{ p.id }}">
         {%- include lab_media.liquid video=p.video image=p.image alt=p.title -%}
-        <span class="lab-card-title">{{ p.short | default: p.title }}</span>
-        <span class="lab-card-sub">{{ p.tagline }}</span>
+        <span class="lab-card-title">{{ p.title }}</span>
+        <span class="lab-card-sub">{{ p.card_sub | default: p.name }}</span>
       </a>
     {%- endfor -%}
   </div>
